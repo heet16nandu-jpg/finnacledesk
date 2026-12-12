@@ -42,4 +42,4 @@ For each question, write two or three sentences in your own words, with one real
 5.
 6. My desk relies on top-k vector search: `search()` compares the question's embedding with those of the 12 handbook rules by cosine similarity and keeps the closest 5, so it matches by meaning, not only by words. For "What is my meal limit?", FIN-001 came first with a score of 0.71. `found_rule_ids()` then puts those 5 IDs in a set, so checking whether a named ID was found takes one step.
 7. My first answer used 82 tokens (44 in, 38 out) and took 1.37 seconds. The token counts come from Gemini's `usage_metadata`, so they are not estimates.
-8.
+8. I built FinnacleDesk with an AI assistant in Kiro: it wrote the documents and the code, and I answered its questions and approved each stage. In Module 1 (Git tag `module-1`) the piece was `call_gemini()` in `gemini_client.py`, with retries and real token counts, while the chat page, the server and `handler.py` were given. In Module 2 (tag `module-2`) it was `split_into_rules()`, `search()` and `found_rule_ids()`, with the download, the embedding and `handler.py` given, and the locked tests showed 6 passed, 1 skipped.
