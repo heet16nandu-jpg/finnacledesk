@@ -38,8 +38,8 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4. If a Gemini call fails, `call_gemini()` in `gemini_client.py` tries 3 times in all, waiting 1 and then 2 seconds. If all 3 fail, the desk shows a polite "having trouble connecting" message instead of an error.
 5.
 6.
-7.
+7. My first answer used 82 tokens (44 in, 38 out) and took 1.37 seconds. The token counts come from Gemini's `usage_metadata`, so they are not estimates.
 8.
