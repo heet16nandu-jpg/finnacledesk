@@ -98,7 +98,22 @@ def split_into_rules(text: str) -> list[dict]:
     Return a list of dicts, in handbook order, each with:
     rule_id, title, text, and full_content = f"{rule_id} {title}\n\n{text}" (the text that is embedded).
     """
-    raise NotImplementedError("Module 2: fill in split_into_rules()")
+    # Any Markdown heading ends a rule, including section headings that are not rules.
+    any_heading = re.compile(r"^#{1,6} ", re.MULTILINE)
+    rules = []
+    for match in RULE_ID_PATTERN.finditer(text):
+        rule_id = match.group(1)
+        title = match.group(2).strip()
+        next_heading = any_heading.search(text, match.end())
+        end = next_heading.start() if next_heading else len(text)
+        body = text[match.end():end].strip()
+        rules.append({
+            "rule_id": rule_id,
+            "title": title,
+            "text": body,
+            "full_content": f"{rule_id} {title}\n\n{body}",
+        })
+    return rules
 
 
 @traceable(run_type="llm", name="embed_passages")
