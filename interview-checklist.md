@@ -36,10 +36,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
-2.
+2. The desk shows a rule as a source only if the search really found it: `found_rule_ids()` in `handbook_search.py` checks each ID in the reply against the search results, in plain Python with no AI call. When I asked "What does rule FIN-099 say?", the answer showed no source. This checks the sources, not every word of the reply, so a person should still compare the answer with the quoted rule.
 3.
 4. If a Gemini call fails, `call_gemini()` in `gemini_client.py` tries 3 times in all, waiting 1 and then 2 seconds. If all 3 fail, the desk shows a polite "having trouble connecting" message instead of an error.
 5.
-6.
+6. My desk relies on top-k vector search: `search()` compares the question's embedding with those of the 12 handbook rules by cosine similarity and keeps the closest 5, so it matches by meaning, not only by words. For "What is my meal limit?", FIN-001 came first with a score of 0.71. `found_rule_ids()` then puts those 5 IDs in a set, so checking whether a named ID was found takes one step.
 7. My first answer used 82 tokens (44 in, 38 out) and took 1.37 seconds. The token counts come from Gemini's `usage_metadata`, so they are not estimates.
 8.
