@@ -92,3 +92,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "commit, tag and push"
 **Done:** Updated this file. Next: key check, commit, the `module-4` tag and push, only if the check lists no files.
 **Decision:** Commit, tag and push approved.
+
+## Finish (records update), 2026-12-13T10:21:23Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 4: deciding a claim in code"."
+**Done:** Module 4 was already committed (9554643) and tagged `module-4`. Updated `guide-state.md` and this file. This second commit holds these records and the interview notes.
+**Decision:** Commit approved, only if the key check lists no files.

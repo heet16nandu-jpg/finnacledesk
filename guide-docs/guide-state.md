@@ -1,6 +1,6 @@
 # Module 4: where we are
 
-**Current stage:** Finish (done; commit when the student asks)
+**Current stage:** Finish (done and committed)
 **Next stage:** none, Module 4 is complete
 
 ## Stages
