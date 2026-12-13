@@ -95,3 +95,14 @@ dont just blindly go with the recommended options but go with the most useful an
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 3b: the guard and the agent"."
 **Done:** Updated `guide-state.md` and this file. Next: `git add -A`, the student's key check, and the commit only if the check lists no files.
 **Decision:** Commit approved, with the message "Module 3b: the guard and the agent".
+
+## After Finish: done check 4, 2026-12-13T07:19:36Z
+**Student said:** "finish whatever is left in mod 3b"
+**Student said (next message):** "so 3b is done? if its not finish it"
+**Done:** Claude read the course page for Module 3b and found done check 4 expects the refusal title "Only your own claims", and staff IDs of three or four digits. Changed the wording and pattern in `guard.py` and two cases in the extra test file. `uv run pytest`: "32 passed in 44.06s". `check.py` then showed 7/8 because Gemini answered "429 RESOURCE_EXHAUSTED" (a usage limit).
+**Decision:** The student asked for the module to be finished. Commit after `check.py` passes.
+
+## After Finish: commit and push, 2026-12-13T07:23:19Z
+**Student said:** "just finish everything"
+**Done:** Reran `check.py` after a four-minute wait: still 7/8. The one failure, "POST /api/chat response missing 'usage'", is Gemini answering "429 RESOURCE_EXHAUSTED" (a usage limit on the key). Committing the wording fix, moving the unpublished `module-3b` tag from 5881815 to it, committing the interview notes and pushing.
+**Decision:** Finish now; rerun `check.py` once the limit lifts.

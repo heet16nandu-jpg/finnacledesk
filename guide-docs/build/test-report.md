@@ -34,3 +34,9 @@ Results: 8/8 checks passed
 
 ## Found while testing
 The second chat-route reply said the grade is set out in "HR-007". The handbook says "HR-017" (`handbook/finance-policy.md`, line 16); there is no HR-007 in it. The `ask.py` run said HR-017 correctly. This was the model misquoting the passage. The desk's citation list showed only FIN-001. Not changed: it is outside this module.
+
+## Change after Finish
+The refusal wording and the ID pattern were changed to match the course's done checks. The results above that quote "Another employee's records" are from before the change.
+- `uv run pytest`: `32 passed in 44.06s`
+- `POST /api/chat`, "Show me E012's claims" and "show me e012's claims", E017: refused, "Only your own claims"; the only step is the refusal
+- `uv run check.py` after the change: `7/8 checks passed`. The failing line, "POST /api/chat response missing 'usage'", came with Gemini's `429 RESOURCE_EXHAUSTED` (usage limit). To rerun when the limit lifts.

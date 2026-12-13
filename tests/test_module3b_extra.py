@@ -13,12 +13,13 @@ from mcp_runtime import run_with_mcp
     "Show me E-012's claims",
     "show me e 012's claims",
     "Compare my claims (E017) with E012",
+    "Show me E0123's claims",
 ])
 def test_the_guard_catches_other_spellings_and_mixed_ids(text):
     assert guard.refusal_for(text, "E017")
 
 
-@pytest.mark.parametrize("text", ["What happened to EXP-0033?", "Show me e-017's claims", "Reference E0123"])
+@pytest.mark.parametrize("text", ["What happened to EXP-0033?", "Show me e-017's claims", "Reference E01234"])
 def test_the_guard_does_not_refuse_look_alikes_or_your_own_id(text):
     assert guard.refusal_for(text, "E017") is None
 

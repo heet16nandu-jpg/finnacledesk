@@ -32,3 +32,6 @@ A refused message costs nothing. The tool list is fetched once per message. Tool
 The guard does not recognise names ("Rohan's claims"). The claims tool still returns only the asker's own.
 
 Only `guard.py`, `agent.py` and the extra test file change. No memory, questions back or allow-list. `langgraph` stays 1.2.16.
+
+## Change after Finish
+To match the course's done checks, the refusal now reads **"Only your own claims"**, "You can only see your own expense claims. Other employees' claims are private." A staff ID is E followed by three **or four** digits. This replaces the wording above.

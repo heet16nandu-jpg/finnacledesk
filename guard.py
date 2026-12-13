@@ -2,10 +2,10 @@
 
 import re
 
-# A staff ID: the letter E, an optional space or hyphen, then exactly three digits (E012, e-012, E 012).
+# A staff ID: the letter E, an optional space or hyphen, then three or four digits (E012, e-012, E 012, E1234).
 # \b means "E starts a word", so claim numbers such as EXP-0033 don't match.
-# (?!\d) means "no fourth digit".
-STAFF_ID = re.compile(r"\bE[- ]?(\d{3})(?!\d)", re.IGNORECASE)
+# (?!\d) means "no further digit".
+STAFF_ID = re.compile(r"\bE[- ]?(\d{3,4})(?!\d)", re.IGNORECASE)
 
 
 def refusal_for(text: str, asker_id: str) -> dict | None:
@@ -19,6 +19,6 @@ def refusal_for(text: str, asker_id: str) -> dict | None:
     if not named - {asker_id.upper()}:
         return None
     return {
-        "title": "Another employee's records",
-        "reason": "I can only look up your own claims. Please ask the Finance team about anyone else.",
+        "title": "Only your own claims",
+        "reason": "You can only see your own expense claims. Other employees' claims are private.",
     }
